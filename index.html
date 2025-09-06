@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Estate Annual Return Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <svg viewBox="0 0 24 24" id="themeIcon">
+            <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -6.56 -3.409A7.5 7.5 0 0 0 12 3Z"/>
+        </svg>
+    </button>
+
+    <div class="container">
+        <header>
+            <h1>Real Estate Annual Return Calculator</h1>
+            <p>Calculate your potential returns on real estate investments</p>
+        </header>
+
+        <div class="calculator-grid">
+            <!-- Property Information -->
+            <div class="section">
+                <h2>Property Information</h2>
+                <div class="input-group">
+                    <label for="purchasePrice">Purchase Price ($)</label>
+                    <input type="number" id="purchasePrice" placeholder="e.g., 300000" min="0" step="1000">
+                </div>
+                <div class="input-group">
+                    <label for="propertyValue">Current Property Value ($)</label>
+                    <input type="number" id="propertyValue" placeholder="e.g., 320000" min="0" step="1000">
+                </div>
+                <div class="input-group">
+                    <label for="downPayment">Down Payment ($)</label>
+                    <input type="number" id="downPayment" placeholder="e.g., 60000" min="0" step="1000">
+                </div>
+                <div class="input-group">
+                    <label for="loanAmount">Loan Amount ($)</label>
+                    <input type="number" id="loanAmount" placeholder="e.g., 240000" min="0" step="1000">
+                </div>
+                <div class="input-group">
+                    <label for="interestRate">Interest Rate (%)</label>
+                    <input type="number" id="interestRate" placeholder="e.g., 6.5" min="0" max="20" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label for="loanTerm">Loan Term (years)</label>
+                    <input type="number" id="loanTerm" placeholder="e.g., 30" min="1" max="50">
+                </div>
+            </div>
+
+            <!-- Rental Income & Revenue -->
+            <div class="section">
+                <h2>Rental Income & Revenue</h2>
+                <div class="input-group">
+                    <label for="monthlyRent">Monthly Rent ($)</label>
+                    <input type="number" id="monthlyRent" placeholder="e.g., 2500" min="0" step="50">
+                </div>
+                <div class="input-group">
+                    <label for="vacancyRate">Vacancy Rate (%)</label>
+                    <input type="number" id="vacancyRate" placeholder="e.g., 5" min="0" max="50" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label for="appreciationRate">Expected Annual Appreciation (%)</label>
+                    <input type="number" id="appreciationRate" placeholder="e.g., 3" min="-10" max="20" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label for="closingCosts">Closing Costs ($)</label>
+                    <input type="number" id="closingCosts" placeholder="e.g., 6000" min="0" step="100">
+                </div>
+                <div class="input-group">
+                    <label for="renovationCosts">Renovation/Improvement Costs ($)</label>
+                    <input type="number" id="renovationCosts" placeholder="e.g., 10000" min="0" step="100">
+                </div>
+            </div>
+
+            <!-- Operating Expenses -->
+            <div class="section">
+                <h2>Operating Expenses (Monthly)</h2>
+                <div class="input-group">
+                    <label for="propertyTax">Property Tax ($)</label>
+                    <input type="number" id="propertyTax" placeholder="e.g., 300" min="0" step="10">
+                </div>
+                <div class="input-group">
+                    <label for="insurance">Insurance ($)</label>
+                    <input type="number" id="insurance" placeholder="e.g., 150" min="0" step="10">
+                </div>
+                <div class="input-group">
+                    <label for="maintenance">Maintenance & Repairs ($)</label>
+                    <input type="number" id="maintenance" placeholder="e.g., 200" min="0" step="10">
+                </div>
+                <div class="input-group">
+                    <label for="propertyManagement">Property Management (%)</label>
+                    <input type="number" id="propertyManagement" placeholder="e.g., 8" min="0" max="20" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label for="utilities">Utilities ($)</label>
+                    <input type="number" id="utilities" placeholder="e.g., 100" min="0" step="10">
+                </div>
+                <div class="input-group">
+                    <label for="otherExpenses">Other Expenses ($)</label>
+                    <input type="number" id="otherExpenses" placeholder="e.g., 50" min="0" step="10">
+                </div>
+            </div>
+        </div>
+
+        <div class="calculate-section">
+            <button id="calculateBtn" class="calculate-btn">Calculate Returns</button>
+            <button id="downloadBtn" class="download-btn" style="display: none;">Download Spreadsheet</button>
+        </div>
+
+        <!-- Results Section -->
+        <div id="results" class="results-section" style="display: none;">
+            <h2>Investment Analysis Results</h2>
+            
+            <div class="results-grid">
+                <div class="result-card">
+                    <h3>Monthly Cash Flow</h3>
+                    <div class="result-value" id="monthlyCashFlow">$0</div>
+                </div>
+                
+                <div class="result-card">
+                    <h3>Annual Cash Flow</h3>
+                    <div class="result-value" id="annualCashFlow">$0</div>
+                </div>
+                
+                <div class="result-card">
+                    <h3>Cash on Cash Return</h3>
+                    <div class="result-value" id="cashOnCashReturn">0%</div>
+                </div>
+                
+                <div class="result-card">
+                    <h3>Cap Rate</h3>
+                    <div class="result-value" id="capRate">0%</div>
+                </div>
+                
+                <div class="result-card">
+                    <h3>Total ROI</h3>
+                    <div class="result-value" id="totalROI">0%</div>
+                </div>
+                
+                <div class="result-card">
+                    <h3>Annual Appreciation</h3>
+                    <div class="result-value" id="annualAppreciation">$0</div>
+                </div>
+            </div>
+
+            <div class="detailed-breakdown">
+                <h3>Detailed Breakdown</h3>
+                <div class="breakdown-item">
+                    <span>Gross Annual Rent:</span>
+                    <span id="grossAnnualRent">$0</span>
+                </div>
+                <div class="breakdown-item">
+                    <span>Vacancy Loss:</span>
+                    <span id="vacancyLoss">$0</span>
+                </div>
+                <div class="breakdown-item">
+                    <span>Effective Gross Income:</span>
+                    <span id="effectiveGrossIncome">$0</span>
+                </div>
+                <div class="breakdown-item">
+                    <span>Total Operating Expenses:</span>
+                    <span id="totalOperatingExpenses">$0</span>
+                </div>
+                <div class="breakdown-item">
+                    <span>Net Operating Income (NOI):</span>
+                    <span id="netOperatingIncome">$0</span>
+                </div>
+                <div class="breakdown-item">
+                    <span>Annual Mortgage Payment:</span>
+                    <span id="annualMortgagePayment">$0</span>
+                </div>
+                <div class="breakdown-item">
+                    <span>Total Cash Invested:</span>
+                    <span id="totalCashInvested">$0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
